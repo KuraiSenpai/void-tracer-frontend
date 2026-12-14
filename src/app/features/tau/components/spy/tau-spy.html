@@ -1,0 +1,36 @@
+<main class="tau-spy-container">
+  <h2>Fornax Spy Vault</h2>
+
+  <div class="sequence">
+    @for (index of slots; track index) {
+      @let item = selected()[index];
+      <div class="slot" [class.selected]="!!item" [style.border-color]="item?.color">
+        @if (item) {
+          <svg viewBox="0 0 24 24" [style.color]="item.color">
+            @for (d of item.paths; track $index) {
+              <path [attr.d]="d" />
+            }
+          </svg>
+        } @else {
+          <span class="placeholder">{{ index + 1 }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="grid">
+    @for (symbol of symbols; track symbol.id) {
+      <button type="button" class="btn-square" [style.color]="symbol.color" (click)="selectSymbol(symbol)">
+        <svg viewBox="0 0 24 24">
+          @for (d of symbol.paths; track $index) {
+            <path [attr.d]="d" />
+          }
+        </svg>
+        <span>{{ symbol.name }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Reset Button -->
+  <button type="button" class="reset-btn" (click)="reset()">Reset (R)</button>
+</main>
