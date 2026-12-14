@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal, WritableSignal } from '@angular/core';
+import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { map, Observable, shareReplay, take } from 'rxjs';
+import { WorldStateService } from '@core/services/world-state.service';
+import { eventTypes, seasonIcons, weekdays } from '@shared/constants/calendar.constants';
+import { CollapsibleDirective } from '@shared/directives/collapsible.directive';
+import { CountdownPipe } from '@shared/pipes/countdown.pipe';
+import { Skeleton } from '@shared/skeleton/skeleton';
+import { map, Observable, take } from 'rxjs';
 import { Calendar, DayEvent, WorldState } from 'warframe-worldstate-parser';
-import { WorldStateService } from '../../core/services/world-state.service';
-import { eventTypes, seasonIcons, weekdays } from '../../shared/constants/calendar.constants';
-import { CollapsibleDirective } from '../../shared/directives/collapsible.directive';
-import { CountdownPipe } from '../../shared/pipes/countdown.pipe';
-import { Skeleton } from '../../shared/skeleton/skeleton';
 
 @Component({
   selector: 'app-calendar-1999',
@@ -29,12 +29,10 @@ export class Calendar1999 {
 
   activeDayEvents: DayEvent[] | null = null;
 
-  constructor(private worldStateService: WorldStateService) {}
+  private readonly worldStateService = inject(WorldStateService);
 
   ngOnInit(): void {
-    this.calendarData$ = this.worldStateService.getWorldState().pipe(
-      map((data: WorldState) => data.calendar),
-    );
+    this.calendarData$ = this.worldStateService.getWorldState().pipe(map((data: WorldState) => data.calendar));
 
     this.calendarData$.pipe(take(1)).subscribe((calendar) => {
       if (calendar) {

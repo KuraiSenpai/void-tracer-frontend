@@ -1,22 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { map, Observable, shareReplay } from 'rxjs';
+import { WorldStateService } from '@core/services/world-state.service';
+import { Skeleton } from '@shared/skeleton/skeleton';
+import { map, Observable } from 'rxjs';
 import { Fissure, WorldState } from 'warframe-worldstate-parser';
-import { WorldStateService } from '../../core/services/world-state.service';
-import { Skeleton } from '../../shared/skeleton/skeleton';
 import { FissureSection } from './fissure-section/fissure-section';
 
 @Component({
   selector: 'app-fissures',
-  imports: [
-    CommonModule,
-    MatCardModule,
-    MatIconModule,
-    FissureSection,
-    Skeleton,
-  ],
+  imports: [CommonModule, MatCardModule, MatIconModule, FissureSection, Skeleton],
   templateUrl: './fissure-list.html',
   styleUrl: './fissure-list.scss',
 })
@@ -27,7 +21,7 @@ export class FissureList implements OnInit {
     voidStorm: Fissure[];
   }>;
 
-  constructor(private worldStateService: WorldStateService) {}
+  private readonly worldStateService = inject(WorldStateService);
 
   ngOnInit(): void {
     this.fissures$ = this.worldStateService.getWorldState().pipe(

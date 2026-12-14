@@ -1,0 +1,26 @@
+import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { WorldStateService } from '@core/services/world-state.service';
+import { CollapsibleDirective } from '@shared/directives/collapsible.directive';
+import { CountdownPipe } from '@shared/pipes/countdown.pipe';
+import { Skeleton } from '@shared/skeleton/skeleton';
+import { map, Observable } from 'rxjs';
+import { Alert, WorldState } from 'warframe-worldstate-parser';
+
+@Component({
+  selector: 'app-alerts',
+  imports: [CommonModule, MatCardModule, MatIconModule, CountdownPipe, Skeleton, CollapsibleDirective],
+  templateUrl: './alert-list.html',
+  styleUrl: './alert-list.scss',
+})
+export class AlertList implements OnInit {
+  alerts$!: Observable<Alert[]>;
+
+  private readonly worldStateService = inject(WorldStateService);
+
+  ngOnInit(): void {
+    this.alerts$ = this.worldStateService.getWorldState().pipe(map((data: WorldState) => data.alerts));
+  }
+}

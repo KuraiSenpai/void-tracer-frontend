@@ -1,11 +1,12 @@
 import { Component, HostListener } from '@angular/core';
-import { AlertList } from '../alerts/alert-list';
-import { Calendar1999 } from '../calendar/calendar';
-import { FissureList } from '../fissures/fissure-list';
-import { InvasionList } from '../invasions/invasion-list';
-import { VendorList } from '../vendors/vendor-list';
-import { ArchimedeaList } from "../archimedeas/archimedea-list";
-import { EventList } from "../events/event-list";
+import { AlertList } from './components/alerts/alert-list';
+import { ArchimedeaList } from './components/archimedeas/archimedea-list';
+import { Calendar1999 } from './components/calendar/calendar';
+import { EventList } from './components/events/event-list';
+import { FissureList } from './components/fissures/fissure-list';
+import { InvasionList } from './components/invasions/invasion-list';
+import { VendorList } from './components/vendors/vendor-list';
+
 
 @Component({
   selector: 'app-world-state',

@@ -1,17 +1,17 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { map, Observable, shareReplay } from 'rxjs';
+import { AcrithisOfferings } from '@core/models/acrithis-offerings.model';
+import { AcrithisService } from '@core/services/acrithis.service';
+import { WorldStateService } from '@core/services/world-state.service';
+import { BARO_PREFIX, BIRD3_ROTATION_CONFIG, ShardColor, VOID_TRADER_TITLES } from '@shared/constants/vendors.constants';
+import { CollapsibleDirective } from '@shared/directives/collapsible.directive';
+import { CountdownPipe } from '@shared/pipes/countdown.pipe';
+import { Skeleton } from '@shared/skeleton/skeleton';
+import { isFuture, normalizeExpiry } from '@shared/utils/date-utils';
+import { map, Observable } from 'rxjs';
 import { SteelPathOfferings, VoidTrader, WorldState } from 'warframe-worldstate-parser';
-import { WorldStateService } from '../../core/services/world-state.service';
-import { BARO_PREFIX, BIRD3_ROTATION_CONFIG, ShardColor, VOID_TRADER_TITLES } from '../../shared/constants/vendors.constants';
-import { CollapsibleDirective } from '../../shared/directives/collapsible.directive';
-import { CountdownPipe } from '../../shared/pipes/countdown.pipe';
-import { Skeleton } from '../../shared/skeleton/skeleton';
-import { isFuture, normalizeExpiry } from '../../shared/utils/date-utils';
-import { AcrithisOfferings } from '../../core/models/acrithis-offerings.model';
-import { AcrithisService } from '../../core/services/acrithis.service';
 
 @Component({
   selector: 'app-vendors',
@@ -35,7 +35,8 @@ export class VendorList implements OnInit {
   nextWeeklyResetDate!: Date;
   currentShardText: ShardColor | '' = '';
 
-  constructor(private worldStateService: WorldStateService, private acrithisService: AcrithisService) {}
+  private readonly worldStateService = inject(WorldStateService);
+  private readonly acrithisService = inject(AcrithisService);
 
   ngOnInit(): void {
     this.vendors$ = this.worldStateService.getWorldState().pipe(
